@@ -1,2 +1,27 @@
 Travis CI: runs on Linux 
-appveyour CI : runs on windows
+appveyor CI : runs on windows
+inside appveyor.yml to make the build -npm install packages and run tests for integration test
+
+# Test against thsi version of Node.js
+environment:
+    matrix:
+    # node.js
+    - nodejs_version: "6"
+
+# Install scripts. (run after repo cleaning)
+install:
+    # Get the latest stable version of Node.js or io.js
+    - ps: Install-Product node $env:nodejs_version
+    # install modules
+    - npm install
+
+# Post-install test scripts
+test_script:
+    # Output useful info for debugging.
+    - node --version
+    - npm --version
+    # run tests
+    - npm test
+
+# Don't actually build
+build: off
